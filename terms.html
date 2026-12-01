@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service | VINS Business Solution Limited</title>
+    <meta name="description" content="Terms of service for VINS Business Solution Limited. Read about our booking policies, rates, and website usage.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff; --bg-soft: #f8fafc; --text-dark: #0f172a; --text-muted: #475569;
+            --brand: #2563eb; --brand-hover: #1d4ed8; --brand-light: #eff6ff;
+            --border: #e2e8f0; --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1); --font: 'Plus Jakarta Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); color: var(--text-dark); background: var(--bg); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        .navbar { position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo img { height: 40px; width: 40px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { font-weight: 600; color: var(--text-muted); transition: color 0.2s; font-size: 15px; }
+        .nav-links a:hover { color: var(--brand); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--brand); color: white; box-shadow: var(--shadow-sm); }
+        .btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
+
+        /* Page Content */
+        .page-header { background: var(--bg-soft); padding: 80px 0 60px; border-bottom: 1px solid var(--border); text-align: center; }
+        .page-header h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+        .page-header p { color: var(--text-muted); font-size: 18px; }
+        
+        .legal-content { padding: 80px 0; max-width: 800px; margin: 0 auto; }
+        .legal-content h2 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .legal-content h3 { font-size: 20px; font-weight: 700; margin-top: 40px; margin-bottom: 16px; color: var(--text-dark); }
+        .legal-content p { color: var(--text-muted); margin-bottom: 16px; font-size: 16px; }
+        .legal-content ul { list-style: disc; padding-left: 24px; margin-bottom: 24px; color: var(--text-muted); }
+        .legal-content li { margin-bottom: 8px; }
+        .legal-content a { color: var(--brand); font-weight: 600; }
+        .legal-content a:hover { text-decoration: underline; }
+        .last-updated { display: inline-block; background: var(--brand-light); color: var(--brand); padding: 6px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; margin-bottom: 32px; }
+
+        /* Footer */
+        .footer { background: var(--bg-soft); border-top: 1px solid var(--border); padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand p { color: var(--text-muted); margin-top: 20px; max-width: 300px; font-size: 15px; }
+        .footer h4 { font-size: 16px; font-weight: 700; margin-bottom: 24px; }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: var(--text-muted); font-size: 15px; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--brand); }
+        .footer-bottom { border-top: 1px solid var(--border); padding-top: 30px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+            .nav-links.active { display: flex; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="VINS Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%232563eb\'/><path d=\'M25 30 L45 65 L55 65 L75 30\' stroke=\'white\' stroke-width=\'8\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg>'">
+                VINS
+            </a>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="transport.html">Fleet</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn btn-primary">Book Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Terms of Service</h1>
+                <p>The rules and guidelines for using our website and services.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="legal-content">
+                <span class="last-updated">Last updated: November 2026</span>
+
+                <h2>1. Bookings and quotes</h2>
+                <p>A request sent through this website, WhatsApp, or email is an <strong>enquiry</strong>, not a confirmed booking. </p>
+                <p>A booking is officially confirmed only when a VINS representative replies and agrees to the service, date, time, and price with you.</p>
+
+                <h2>2. Rates and changes</h2>
+                <p>All rates are quoted per booking or project. Prices may depend on the vehicle type, distance, duration, and time of day.</p>
+                <p>If you need to change or cancel a booking, please contact us as early as possible. Changes and cancellations are subject to the specific terms agreed upon when your booking was confirmed.</p>
+
+                <h2>3. Using the website</h2>
+                <p>The information provided on this website is for general guidance and may change without notice. While we strive to keep all details accurate, service availability ultimately depends on confirmation by VINS Business Solution Limited.</p>
+                <p>You agree not to use this website for any unlawful purpose or to submit false enquiries.</p>
+
+                <h2>4. Liability</h2>
+                <p>VINS Business Solution Limited provides transport, construction, and waste management services with professional care. However, we are not liable for delays caused by circumstances beyond our control (such as severe weather, traffic accidents, or mechanical failures), though we will always communicate with you and try to provide alternatives.</p>
+
+                <h2>5. Governing law</h2>
+                <p>These terms and any disputes arising from the use of our website or services are governed by the laws of the Republic of Uganda.</p>
+
+                <h2>6. Contact information</h2>
+                <p>If you have any questions about these Terms of Service, please contact us:</p>
+                <ul>
+                    <li><strong>Email:</strong> <a href="mailto:ksekajja@gmail.com">ksekajja@gmail.com</a></li>
+                    <li><strong>Phone / WhatsApp:</strong> <a href="tel:+256758621089">+256 758 621 089</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <img src="assets/logo.png" alt="VINS Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%232563eb\'/><path d=\'M25 30 L45 65 L55 65 L75 30\' stroke=\'white\' stroke-width=\'8\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg>'">
+                        VINS
+                    </a>
+                    <p>Excellence in service. Commitment to progress. Your trusted partner for transport and business solutions in Uganda.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="index.html#services">Our Services</a>
+                        <a href="transport.html">Our Fleet</a>
+                        <a href="contact.html">Contact Support</a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <div class="footer-links">
+                        <a href="tel:+256758621089"><strong>Call:</strong> +256 758 621 089</a>
+                        <a href="mailto:ksekajja@gmail.com"><strong>Email:</strong> ksekajja@gmail.com</a>
+                        <span style="color: var(--text-muted); font-size: 15px;">Kampala, Uganda</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 VINS Business Solution Limited. All rights reserved.</span>
+                <span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+    </script>
+</body>
+</html>
