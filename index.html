@@ -3,255 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VINS Business Solution Limited | Transport, Construction, Waste Management</title>
-    <meta name="description" content="VINS Business Solution Limited is a Ugandan multi-service company: VINS Transport, construction solutions, waste management, and the Golden Heart community initiative.">
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-    <link rel="canonical" href="https://yourdomain.com/index.html">
-    
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="VINS Business Solution Limited">
-    <meta property="og:description" content="Transport, construction, waste management and community work in Uganda.">
-    <meta property="og:image" content="https://yourdomain.com/assets/og-image.jpg">
-    <meta property="og:url" content="https://yourdomain.com/index.html">
-    <meta name="twitter:card" content="summary_large_image">
-
+    <title>VINS Business Solution Limited | Premium Transport & Services</title>
+    <meta name="description" content="VINS Business Solution Limited is a premium Ugandan multi-service company: Transport, Construction, Waste Management, and Community initiatives.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff; --bg-soft: #f8fafc; --text-dark: #0f172a; --text-muted: #475569;
+            --brand: #2563eb; --brand-hover: #1d4ed8; --brand-light: #eff6ff;
+            --border: #e2e8f0; --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1); --font: 'Plus Jakarta Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); color: var(--text-dark); background: var(--bg); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        .navbar { position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 24px; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo img { height: 40px; width: 40px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { font-weight: 600; color: var(--text-muted); transition: color 0.2s; font-size: 15px; }
+        .nav-links a:hover, .nav-links a.active { color: var(--brand); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--brand); color: white; box-shadow: var(--shadow-sm); }
+        .btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--text-dark); }
+        .btn-outline:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+        .menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
 
-    <!-- JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "VINS Business Solution Limited",
-      "description": "Multi-service company in Uganda: VINS Transport, construction solutions, waste management and the Golden Heart community initiative.",
-      "telephone": "+256758621089",
-      "email": "ksekajja@gmail.com",
-      "areaServed": "Uganda",
-      "url": "https://yourdomain.com/",
-      "image": "https://yourdomain.com/assets/og-image.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "UG"
-      }
-    }
-    </script>
+        /* Hero */
+        .hero { padding: 80px 0 100px; background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg) 100%); }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-text h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
+        .hero-text h1 span { color: var(--brand); }
+        .hero-text p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; max-width: 90%; }
+        .hero-buttons { display: flex; gap: 16px; }
+        .hero-image-wrapper img { border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); width: 100%; object-fit: cover; aspect-ratio: 4/3; }
+
+        /* Stats */
+        .stats { background: var(--text-dark); color: white; padding: 40px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .stat-item h3 { font-size: 24px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+        .stat-item p { color: #94a3b8; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Sections */
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+        .section-header h2 { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 17px; }
+        
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .service-card { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg); transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: var(--brand); }
+        .service-img { height: 260px; overflow: hidden; background: #f1f5f9; }
+        .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .service-card:hover .service-img img { transform: scale(1.05); }
+        .service-content { padding: 32px; flex: 1; display: flex; flex-direction: column; }
+        .service-content h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+        .service-content p { color: var(--text-muted); font-size: 15px; margin-bottom: 24px; flex: 1; }
+        .service-link { font-weight: 700; color: var(--brand); display: flex; align-items: center; gap: 8px; font-size: 15px; }
+
+        /* Footer */
+        .footer { background: var(--bg-soft); border-top: 1px solid var(--border); padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-brand p { color: var(--text-muted); margin-top: 20px; max-width: 300px; font-size: 15px; }
+        .footer h4 { font-size: 16px; font-weight: 700; margin-bottom: 24px; }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: var(--text-muted); font-size: 15px; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--brand); }
+        .footer-bottom { border-top: 1px solid var(--border); padding-top: 30px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 14px; }
+
+        @media (max-width: 900px) {
+            .hero-content, .services-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-text p { margin: 0 auto 30px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+            .nav-links.active { display: flex; }
+        }
+        @media (max-width: 600px) {
+            .stats-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <div class="topbar">
-        <div class="wrap">
-            <span>Call / WhatsApp: <a href="tel:+256758621089">+256 758 621 089</a></span>
-            <a href="contact.html">Book your ride today</a>
-        </div>
-    </div>
-
-    <header>
-        <div class="wrap bar">
-            <a href="index.html" class="brand" aria-label="VINS Home">
-                <img src="assets/logo.svg" alt="VINS Logo" width="48" height="48">
-                <div class="brand-text">
-                    <b>VINS</b>
-                    <small>Business Solution Limited</small>
-                </div>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="VINS Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%232563eb\'/><path d=\'M25 30 L45 65 L55 65 L75 30\' stroke=\'white\' stroke-width=\'8\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg>'">
+                VINS
             </a>
-            <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
-            <nav aria-label="Main navigation">
-                <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="transport.html">Transport</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="contact.html" class="nav-cta">Book Now</a></li>
-                </ul>
+            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="transport.html">Transport</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="contact.html" class="btn btn-primary">Book Now</a>
             </nav>
         </div>
     </header>
 
-    <main id="main-content">
+    <main>
         <section class="hero">
-            <div class="wrap">
-                <h1>Excellence in service. <span>Commitment to progress.</span></h1>
-                <p>One Ugandan company for transport, construction, waste management and community work. Clear communication, dependable delivery.</p>
-                <div class="hero-btns">
-                    <a href="contact.html" class="btn btn-dark">Book your ride today</a>
-                    <a href="services.html" class="btn btn-outline">Explore our services</a>
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Premium transport. <span>Unmatched reliability.</span></h1>
+                    <p>VINS Business Solution Limited provides top-tier transport, construction, and waste management services across Uganda. Experience the difference with our professional fleet.</p>
+                    <div class="hero-buttons">
+                        <a href="contact.html" class="btn btn-primary">Book Your Ride</a>
+                        <a href="services.html" class="btn btn-outline">Explore Services</a>
+                    </div>
                 </div>
-                <div class="hero-img">
-                    <img src="assets/hero.jpg" alt="VINS fleet ready for service" width="1180" height="520" loading="eager">
-                </div>
-            </div>
-            <div class="band">
-                <div class="wrap band-grid">
-                    <div class="band-item"><b>Safe and reliable</b><small>Transport you can trust</small></div>
-                    <div class="band-item"><b>Professional drivers</b><small>Courteous and experienced</small></div>
-                    <div class="band-item"><b>Comfortable vehicles</b><small>Van, SUV and sedan</small></div>
-                    <div class="band-item"><b>Affordable rates</b><small>Fair pricing for every trip</small></div>
+                <div class="hero-image-wrapper">
+                    <img src="assets/hero.jpg" alt="VINS Premium Fleet" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
                 </div>
             </div>
         </section>
 
-        <section id="services">
-            <div class="wrap">
+        <section class="stats">
+            <div class="container stats-grid">
+                <div class="stat-item"><h3>100%</h3><p>Safe & Reliable</p></div>
+                <div class="stat-item"><h3>24/7</h3><p>Support Available</p></div>
+                <div class="stat-item"><h3>Pro</h3><p>Drivers</p></div>
+                <div class="stat-item"><h3>UGX</h3><p>Affordable Rates</p></div>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
                 <div class="section-header">
-                    <h2>Our business <span>services</span></h2>
-                    <p>Four divisions, each with its own focus. Contact us to discuss your requirements.</p>
+                    <h2>Our Business Services</h2>
+                    <p>Four divisions, each focused on delivering excellence and creating value for our clients.</p>
                 </div>
                 <div class="services-grid">
                     <div class="service-card">
-                        <div class="service-card-img">
-                            <img src="assets/transport.jpg" alt="VINS Transport vehicle" loading="lazy">
-                        </div>
+                        <div class="service-img"><img src="assets/transport.jpg" alt="VINS Transport" onerror="this.src='https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
                         <div class="service-content">
                             <h3>VINS Transport</h3>
-                            <p>Airport pick-up and drop-off, night-party drives, village visits and tours.</p>
-                            <a href="transport.html" class="service-link">View transport &rarr;</a>
+                            <p>Airport pick-ups, night drives, village visits, and executive tours. We provide the most comfortable vehicles in Uganda.</p>
+                            <a href="transport.html" class="service-link">View Transport &rarr;</a>
                         </div>
                     </div>
                     <div class="service-card">
-                        <div class="service-card-img">
-                            <img src="assets/construction.jpg" alt="Construction project" loading="lazy">
-                        </div>
+                        <div class="service-img"><img src="assets/construction.jpg" alt="Construction Solutions" onerror="this.src='https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
                         <div class="service-content">
-                            <h3>VINS Construction Solutions</h3>
-                            <p>Construction-focused solutions and project enquiries. Share your project needs with our team.</p>
-                            <a href="services.html" class="service-link">Discuss a project &rarr;</a>
+                            <h3>Construction Solutions</h3>
+                            <p>Professional project consultation, material sourcing, and on-site coordination for residential and commercial builds.</p>
+                            <a href="services.html" class="service-link">Discuss a Project &rarr;</a>
                         </div>
                     </div>
                     <div class="service-card">
-                        <div class="service-card-img">
-                            <img src="assets/waste.jpg" alt="Waste management service" loading="lazy">
-                        </div>
+                        <div class="service-img"><img src="assets/waste.jpg" alt="Waste Management" onerror="this.src='https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
                         <div class="service-content">
-                            <h3>VINS Waste Management</h3>
-                            <p>Waste management service enquiries and practical solutions for cleaner spaces and communities.</p>
-                            <a href="services.html" class="service-link">Request a service &rarr;</a>
+                            <h3>Waste Management</h3>
+                            <p>Eco-friendly waste collection, recycling programs, and community clean-up initiatives for a cleaner Uganda.</p>
+                            <a href="services.html" class="service-link">Request Service &rarr;</a>
                         </div>
                     </div>
                     <div class="service-card">
-                        <div class="service-card-img">
-                            <img src="assets/golden-heart.jpg" alt="Golden Heart community initiative" loading="lazy">
-                        </div>
+                        <div class="service-img"><img src="assets/golden-heart.jpg" alt="Golden Heart" onerror="this.src='https://images.unsplash.com/photo-1532629345422-7515f3d16bb8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"></div>
                         <div class="service-content">
-                            <h3>VINS Golden Heart</h3>
-                            <p>Our charity and community initiative, focused on supporting people and making a positive difference.</p>
-                            <a href="services.html" class="service-link">Get in touch &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" style="background: var(--soft);">
-            <div class="wrap about-grid">
-                <div class="about-text">
-                    <h2>One company. <span>Many ways to serve.</span></h2>
-                    <p>VINS Business Solution Limited is a multi-service company bringing different business activities together under one identity. We serve clients with professionalism, clear communication and a commitment to doing the job well.</p>
-                    <p>From transport and construction to waste management and community initiatives, our projects reflect a practical approach to meeting needs and creating value.</p>
-                    <ul class="about-values">
-                        <li>
-                            <h4>Professional and responsive</h4>
-                            <p>Clear communication from first enquiry to finished job.</p>
-                        </li>
-                        <li>
-                            <h4>Easy to book</h4>
-                            <p>Call, WhatsApp, email or use the form on our contact page.</p>
-                        </li>
-                        <li>
-                            <h4>Growth with community impact</h4>
-                            <p>Business results that also support the people around us.</p>
-                        </li>
-                    </ul>
-                </div>
-                <div>
-                    <img src="assets/prado.jpg" alt="VINS Land Cruiser Prado" style="width: 100%; border-radius: 24px; object-fit: cover; height: 100%; max-height: 600px;" loading="lazy">
-                </div>
-            </div>
-        </section>
-
-        <section id="testimonials" style="background: var(--bg);">
-            <div class="wrap">
-                <div class="section-header">
-                    <h2>What our <span>clients say</span></h2>
-                    <p>Real feedback from people we've served across Uganda.</p>
-                </div>
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <p>“The driver was waiting for me on arrival and the ride was smooth and comfortable. I will book again.”</p>
-                        <b>Grace N.</b>
-                        <small>Airport transfer</small>
-                    </div>
-                    <div class="testimonial-card">
-                        <p>“Clear communication from the first message to the end of the trip. Professional and on time.”</p>
-                        <b>David K.</b>
-                        <small>Tour</small>
-                    </div>
-                    <div class="testimonial-card">
-                        <p>“They responded quickly, listened to what we needed and explained the next steps clearly.”</p>
-                        <b>Sarah M.</b>
-                        <small>Construction enquiry</small>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="how-it-works" style="background: var(--soft);">
-            <div class="wrap">
-                <div class="section-header">
-                    <h2>How booking <span>works</span></h2>
-                </div>
-                <div class="steps-grid">
-                    <div class="step">
-                        <h3>Tell us what you need</h3>
-                        <p>Use the form, call or message us on WhatsApp with your service, date and details.</p>
-                    </div>
-                    <div class="step">
-                        <h3>We confirm with you</h3>
-                        <p>Our team replies to confirm the details and agree the arrangements.</p>
-                    </div>
-                    <div class="step">
-                        <h3>We deliver</h3>
-                        <p>Your driver or project team arrives ready, and we keep you updated.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="faq" class="faq-section" style="background: var(--bg);">
-            <div class="wrap faq-grid">
-                <div>
-                    <div class="section-header">
-                        <h2>Common <span>questions</span></h2>
-                        <p>Can't find your answer? Call or WhatsApp +256 758 621 089.</p>
-                    </div>
-                </div>
-                <div>
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">How do I book a ride?</button>
-                        <div class="faq-answer">
-                            <p>Complete the form on our contact page, or call or WhatsApp +256 758 621 089. Tell us the pick-up place, date and number of people and we will confirm with you.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">Which transport services do you offer?</button>
-                        <div class="faq-answer">
-                            <p>Airport pick-up and drop-off, night-party drives, village visits and tours.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">Which vehicles are available?</button>
-                        <div class="faq-answer">
-                            <p>We have a passenger van, a Land Cruiser Prado and an executive sedan, so there is a fit for solo trips, families and groups.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">How do I enquire about construction or waste management?</button>
-                        <div class="faq-answer">
-                            <p>Choose the service in the form on our contact page and describe your project or need. Our team will respond to discuss the details.</p>
+                            <h3>Golden Heart Initiative</h3>
+                            <p>Our community outreach program dedicated to supporting local families, education, and skills development.</p>
+                            <a href="services.html" class="service-link">Get Involved &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -259,63 +186,45 @@
         </section>
     </main>
 
-    <footer>
-        <div class="wrap">
+    <footer class="footer">
+        <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="index.html" class="brand" aria-label="VINS Home">
-                        <img src="assets/logo.svg" alt="VINS Logo" width="48" height="48">
-                        <div class="brand-text">
-                            <b>VINS</b>
-                            <small>Business Solution Limited</small>
-                        </div>
+                    <a href="index.html" class="logo">
+                        <img src="assets/logo.png" alt="VINS Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%232563eb\'/><path d=\'M25 30 L45 65 L55 65 L75 30\' stroke=\'white\' stroke-width=\'8\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/></svg>'">
+                        VINS
                     </a>
-                    <p>Excellence in service. Commitment to progress. A multi-service company focused on practical solutions and community impact.</p>
-                    <ul class="socials">
-                        <li><a href="https://wa.me/256758621089" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.3-1.8-1.3-2.1-2.1l.8-1-1-2z"/></svg></a></li>
-                        <li><a href="mailto:ksekajja@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a></li>
-                        <li><a href="https://www.facebook.com/YOUR-PAGE" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a></li>
-                    </ul>
+                    <p>Excellence in service. Commitment to progress. Your trusted partner for transport and business solutions in Uganda.</p>
                 </div>
-                <div class="footer-col">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="transport.html">VINS Transport</a></li>
-                        <li><a href="services.html">Construction Solutions</a></li>
-                        <li><a href="services.html">Waste Management</a></li>
-                        <li><a href="services.html">Golden Heart</a></li>
-                    </ul>
+                <div>
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="services.html">Our Services</a>
+                        <a href="transport.html">Our Fleet</a>
+                        <a href="contact.html">Contact Support</a>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="index.html#about">About VINS</a></li>
-                        <li><a href="transport.html">Transport</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li>Call / WhatsApp<br><a href="tel:+256758621089" style="color: var(--fg); font-weight: 600;">+256 758 621 089</a></li>
-                        <li>Email<br><a href="mailto:ksekajja@gmail.com" style="color: var(--fg); font-weight: 600;">ksekajja@gmail.com</a></li>
-                        <li>Based in Uganda</li>
-                    </ul>
+                <div>
+                    <h4>Contact Us</h4>
+                    <div class="footer-links">
+                        <a href="tel:+256758621089"><strong>Call:</strong> +256 758 621 089</a>
+                        <a href="mailto:ksekajja@gmail.com"><strong>Email:</strong> ksekajja@gmail.com</a>
+                        <span style="color: var(--text-muted); font-size: 15px;">Kampala, Uganda</span>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>© <span id="year">2026</span> VINS Business Solution Limited. All rights reserved.</span>
-                <span><a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a></span>
+                <span>&copy; 2024 VINS Business Solution Limited. All rights reserved.</span>
+                <span><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a></span>
             </div>
         </div>
     </footer>
 
-    <a href="https://wa.me/256758621089?text=Hello%20VINS%2C%20I%20would%20like%20to%20make%20an%20enquiry." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 8.5c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.3-1.8-1.3-2.1-2.1l.8-1-1-2z"/></svg>
-        Chat on WhatsApp
-    </a>
-
-    <script src="js/main.js"></script>
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+    </script>
 </body>
 </html>
